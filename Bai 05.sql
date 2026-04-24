@@ -1,10 +1,10 @@
 create database cartDB;
 use cartDB;
-
 create table cart_items(
 	CartItemID int primary key auto_increment,
-    UserID int,
+    UserID int ,
     ProductID int,
+    unique (userID, productID),
     Quantity int,
     AddedDate datetime default current_timestamp
 ) engine = innodb default charset=utf8mb4;
@@ -14,6 +14,7 @@ values (3,2,1)
 on duplicate key update quantity = quantity +1 
 -- có ý nghĩa sẽ insert nếu quantity chưa có và update nếu thêm vào/bớt ra
 ;
+
 
 select ProductID, quantity, AddedDate
 from cart_items 
